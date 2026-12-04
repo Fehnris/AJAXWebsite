@@ -40,6 +40,6 @@ if($authenticated) {
 	} 
 }
 
-echo $authObj->Response2($dealers);
+echo $authObj->Response($dealers);
 
 ?>
