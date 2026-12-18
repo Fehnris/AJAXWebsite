@@ -17,7 +17,7 @@ $DB_PASSWORD = $mysqlDataBaseDetails['DB_PASS'];
 $DB_NAME = $mysqlDataBaseDetails['DB_NAME'];
  
 $authObj = new AJAXManagerServer($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME, "PHPScriptAuth", "");
-$authenticated = $authObj->Authenticate();
+$authenticated = $authObj->Authenticate("Fetch Dealer Names");
 $dealers = "";
 
 if($authenticated) {

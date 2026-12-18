@@ -24,7 +24,7 @@ $DB_PASSWORD = $mysqlDataBaseDetails['DB_PASS'];
 $DB_NAME = $mysqlDataBaseDetails['DB_NAME'];
 
 $authObj = new AJAXManagerServer($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME, "PHPScriptAuth", $_SERVER['PHP_SELF']);
-
+$code = $authObj->Initialise("index");
 ?>
 <html>
 	<head>
@@ -47,7 +47,7 @@ $authObj = new AJAXManagerServer($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME, "PH
 				// Runs as soon as the HTML structure is ready
 				
 				AJAX = new AJAXManagerClient();
-				AJAX.Authorise("./AM/Client/AJAXInitialisation.php", <?php echo $authObj->Initialise(); ?>);
+				AJAX.Authorise("./AM/Client/AJAXInitialisation.php", <?php echo $code; ?>);
 
 				var optTB = { 'dataSource' : "AJAX", 'AMCREF' : AJAX, 'AMCAPI' : AJAX.addToQueue, 'searchDelay' : 350 };
 				
