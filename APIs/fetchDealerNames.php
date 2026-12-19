@@ -39,10 +39,13 @@ if($authenticated) {
 		$result = $stmt->get_result();
 		$rows = $result->fetch_all(MYSQLI_ASSOC);
 
-		while($rows) {
-			$dealers .= $rows['DealerName']."+";
+		/*foreach ($rows as $row) {
+			if (!empty($row['DealerName'])) {
+        		$dealers .= $row['DealerName'] . "+";
+    		}
 		}
-		if($dealers != "") { $dealers = rtrim($dealers, "+"); }
+		if($dealers != "") { $dealers = rtrim($dealers, "+"); }*/
+		$dealers = implode("+", array_column($rows, "DealerName"));
 	} 
 }
 
