@@ -17,7 +17,7 @@ $DB_PASSWORD = $mysqlDataBaseDetails['DB_PASS'];
 $DB_NAME = $mysqlDataBaseDetails['DB_NAME'];
  
 $authObj = new AJAXManagerServer($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME, "PHPScriptAuth", "");
-$authenticated = $authObj->Authenticate("Fetch Dealer Names");
+$authenticated = $authObj->Authenticate("Fetch Dealer Name");
 $dealers = "";
 
 if($authenticated) {
@@ -30,11 +30,17 @@ if($authenticated) {
 	if(mysqli_error($db_Conn)) {
 	}
 	else {
-		$query = "SELECT DISTINCT DealerName FROM UKDealers where DealerName LIKE '".
-			     mysqli_real_escape_string($db_Conn, $q)."%' AND Active=1";
-		$result = mysqli_query($db_Conn, $query);
-		while($row = mysqli_fetch_array($result)) {
-			$dealers .= $row['DealerName']."+";
+		$params = ($q."%");
+		$binds = "s";
+		$sql = "SELECT DISTINCT DealerName FROM UKDealers where DealerName LIKE ? AND Active=1";
+		$stmt = $db_Conn->prepare($sql);
+		$stmt->bind_param($binds, $params);
+		$stmt->execute();
+		$result = $stmt->get_result();
+		$rows = $result->fetch_all(MYSQLI_ASSOC);
+
+		while($rows) {
+			$dealers .= $rows['DealerName']."+";
 		}
 		if($dealers != "") { $dealers = rtrim($dealers, "+"); }
 	} 
