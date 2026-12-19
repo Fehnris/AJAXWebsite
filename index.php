@@ -49,7 +49,7 @@ $code = $authObj->Initialise("index");
 				AJAX = new AJAXManagerClient();
 				AJAX.Authorise("./AM/Client/AJAXInitialisation.php", <?php echo $code; ?>);
 
-				var optTB = { 'dataSource' : "AJAX", 'AMCREF' : AJAX, 'AMCAPI' : AJAX.addToQueue, 'searchDelay' : 350 };
+				var optTB = { 'dataSource' : "AJAX", 'AMCREF' : AJAX, 'AMCAPI' : AJAX.addToQueue, 'searchDelay' : 350, 'AJAXFetchMethod' : "POST" };
 				
 				var dealerNameTB = new InteractiveTextBox("dealerSearchDealerNameID", "dealerSearchDealerNameAutoCompleteID", mrgObj(optTB,
 						{ 'defaultValue' : "Enter Value", 'AJAXURL' : "./APIs/fetchDealerNames.php" }));
